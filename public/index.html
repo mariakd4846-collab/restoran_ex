@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ресторан — вход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="bg-bg font-main text-text min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-sm bg-surface rounded-xl shadow p-6">
+    <h1 class="text-2xl font-bold text-primary mb-1">Ресторан</h1>
+    <p id="form-title" class="text-text/70 mb-6">Вход в систему</p>
+
+    <form id="auth-form" class="space-y-4">
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1">Email</label>
+        <input id="email" type="email" required class="w-full border border-text/20 rounded-lg px-3 py-2 focus:outline-none focus:border-accent">
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-semibold mb-1">Пароль</label>
+        <input id="password" type="password" minlength="6" required class="w-full border border-text/20 rounded-lg px-3 py-2 focus:outline-none focus:border-accent">
+      </div>
+      <p id="error" class="text-danger text-sm hidden"></p>
+      <button id="submit-btn" type="submit" class="w-full bg-primary text-white font-semibold rounded-lg py-2 hover:opacity-90">Войти</button>
+    </form>
+
+    <button id="toggle-btn" type="button" class="w-full mt-4 text-sm text-primary underline">Нет аккаунта? Зарегистрироваться</button>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
