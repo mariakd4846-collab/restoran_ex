@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ресторан — управление блюдами</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="bg-bg font-main text-text min-h-screen">
+  <div id="no-access" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="bg-surface rounded-xl shadow p-6 text-center">
+      <h1 class="text-2xl font-bold text-danger mb-4">Нет доступа</h1>
+      <button id="logout-btn-guest" class="bg-primary text-white font-semibold rounded-lg px-4 py-2 hover:opacity-90">Выйти</button>
+    </div>
+  </div>
+
+  <div id="panel" class="hidden flex min-h-screen">
+    <aside class="w-56 bg-surface shadow flex flex-col p-4">
+      <h2 class="text-lg font-bold text-center mb-4">Меню</h2>
+      <a href="admin.html" class="block bg-primary text-white rounded-lg px-3 py-2 mb-2">Блюда (актив)</a>
+      <div class="flex-1"></div>
+      <button id="logout-btn" class="w-full border border-danger text-danger rounded-lg px-3 py-2 hover:bg-danger hover:text-white">Выйти</button>
+    </aside>
+
+    <main class="flex-1 p-6 space-y-6">
+      <header class="bg-surface rounded-xl shadow p-4">
+        <h1 class="text-2xl font-bold text-primary">Ресторан: блюда</h1>
+      </header>
+
+      <section class="bg-surface rounded-xl shadow p-4">
+        <h2 id="form-title" class="text-lg font-semibold mb-3">Добавить блюдо</h2>
+        <form id="dish-form" class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Название</label>
+            <input name="name" required class="w-full border border-text/20 rounded-lg px-3 py-2 focus:outline-none focus:border-accent">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Категория</label>
+            <input name="category" required class="w-full border border-text/20 rounded-lg px-3 py-2 focus:outline-none focus:border-accent">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Цена</label>
+            <input name="price" type="number" min="0" step="0.01" required class="w-full border border-text/20 rounded-lg px-3 py-2 focus:outline-none focus:border-accent">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Вес (г)</label>
+            <input name="weight" type="number" min="0" step="1" required class="w-full border border-text/20 rounded-lg px-3 py-2 focus:outline-none focus:border-accent">
+          </div>
+          <div class="flex gap-2">
+            <button id="save-btn" type="submit" class="flex-1 bg-primary text-white font-semibold rounded-lg px-4 py-2 hover:opacity-90">Добавить</button>
+            <button id="cancel-btn" type="button" class="hidden border border-text/30 rounded-lg px-3 py-2">Отмена</button>
+          </div>
+        </form>
+        <p id="error" class="text-danger text-sm mt-3 hidden"></p>
+      </section>
+
+      <section class="bg-surface rounded-xl shadow p-4 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-3">Таблица данных</h2>
+        <table class="w-full text-left">
+          <thead>
+            <tr class="border-b border-text/20">
+              <th class="py-2 pr-4">Название</th>
+              <th class="py-2 pr-4">Категория</th>
+              <th class="py-2 pr-4">Цена</th>
+              <th class="py-2 pr-4">Вес (г)</th>
+              <th class="py-2"></th>
+            </tr>
+          </thead>
+          <tbody id="dishes-body"></tbody>
+        </table>
+        <p id="empty" class="text-text/60 mt-3 hidden">Блюд пока нет</p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
